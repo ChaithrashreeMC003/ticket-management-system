@@ -5,3 +5,14 @@
   flex-direction: column;
   gap: 1.5rem;
 }
+
+.ticket-list__empty {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid #d7e3f0;
+  border-radius: 12px;
+  background-color: #f8fbff;
+  color: #304359;
+  font-weight: 600;
+  text-align: left;
+}
