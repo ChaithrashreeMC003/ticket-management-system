@@ -1,0 +1,7 @@
+/* TicketList Component - Single column layout */
+.ticket-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
