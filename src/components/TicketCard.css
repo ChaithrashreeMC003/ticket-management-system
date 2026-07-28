@@ -1,0 +1,125 @@
+.ticket-card {
+  position: relative;
+  max-width: 700px;
+  margin: 1.5rem auto;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border: 1px solid #d7e3f0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, #2f6fed, #2cb67d);
+}
+
+.ticket-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.13);
+}
+
+.ticket-card__header {
+  margin-bottom: 0.9rem;
+}
+
+.ticket-card__id {
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+  color: #5c6b7e;
+  letter-spacing: 0.02em;
+}
+
+.ticket-card__title {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: #102033;
+}
+
+.ticket-card__description {
+  margin: 0 0 1rem;
+  color: #243447;
+  line-height: 1.5;
+}
+
+.ticket-card__meta {
+  margin: 0;
+}
+
+.ticket-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  background-color: #eef5ff;
+  border: 1px solid #d9e8ff;
+  border-radius: 9px;
+}
+
+.ticket-card__meta-row dt {
+  font-weight: 600;
+  color: #2f3e52;
+}
+
+.ticket-card__meta-row dd {
+  margin: 0;
+  color: #15263b;
+}
+
+.ticket-card__badge {
+  display: inline-block;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ticket-card__badge--priority-critical {
+  color: #7a1111;
+  background-color: #ffdfe0;
+}
+
+.ticket-card__badge--priority-high {
+  color: #7f2a00;
+  background-color: #ffe8d2;
+}
+
+.ticket-card__badge--priority-medium {
+  color: #6e5800;
+  background-color: #fff5cc;
+}
+
+.ticket-card__badge--priority-low {
+  color: #0f5d2d;
+  background-color: #dff7e8;
+}
+
+.ticket-card__badge--status-open {
+  color: #7f2a00;
+  background-color: #ffe8d2;
+}
+
+.ticket-card__badge--status-in-progress {
+  color: #0a4a6e;
+  background-color: #d8efff;
+}
+
+.ticket-card__badge--status-blocked {
+  color: #7a1111;
+  background-color: #ffdfe0;
+}
+
+.ticket-card__badge--status-closed {
+  color: #0f5d2d;
+  background-color: #dff7e8;
+}
