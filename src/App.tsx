@@ -3,50 +3,52 @@ import { useMemo, useState } from 'react';
 import FilterBar from './components/FilterBar';
 import TicketList from './components/TicketList';
 import './components/TicketCard.css';
+import { Ticket, FilterState } from './types';
+
+const allTickets: Ticket[] = [
+  {
+    ticketId: 'TCK-1024',
+    title: 'Unable to submit expense report',
+    description:
+      'Users receive a validation error after attaching receipts, even when all required fields are completed.',
+    priority: 'High',
+    status: 'In Progress',
+    assignedTo: 'Avery Johnson',
+  },
+  {
+    ticketId: 'TCK-1031',
+    title: 'Login page keeps refreshing',
+    description:
+      'After entering valid credentials, the login form reloads and does not navigate to the dashboard.',
+    priority: 'Medium',
+    status: 'Open',
+    assignedTo: 'Jordan Lee',
+  },
+  {
+    ticketId: 'TCK-1040',
+    title: 'Email notifications not delivered',
+    description:
+      'New ticket assignment emails are not being received by support staff in production.',
+    priority: 'Critical',
+    status: 'Blocked',
+    assignedTo: 'Morgan Patel',
+  },
+];
 
 function App() {
-  const allTickets = [
-    {
-      ticketId: 'TCK-1024',
-      title: 'Unable to submit expense report',
-      description:
-        'Users receive a validation error after attaching receipts, even when all required fields are completed.',
-      priority: 'High',
-      status: 'In Progress',
-      assignedTo: 'Avery Johnson',
-    },
-    {
-      ticketId: 'TCK-1031',
-      title: 'Login page keeps refreshing',
-      description:
-        'After entering valid credentials, the login form reloads and does not navigate to the dashboard.',
-      priority: 'Medium',
-      status: 'Open',
-      assignedTo: 'Jordan Lee',
-    },
-    {
-      ticketId: 'TCK-1040',
-      title: 'Email notifications not delivered',
-      description:
-        'New ticket assignment emails are not being received by support staff in production.',
-      priority: 'Critical',
-      status: 'Blocked',
-      assignedTo: 'Morgan Patel',
-    },
-  ];
 
-  const [draftFilters, setDraftFilters] = useState({
+  const [draftFilters, setDraftFilters] = useState<FilterState>({
     search: '',
     priority: '',
     status: '',
   });
-  const [appliedFilters, setAppliedFilters] = useState({
+  const [appliedFilters, setAppliedFilters] = useState<FilterState>({
     search: '',
     priority: '',
     status: '',
   });
 
-  const handleFilterChange = (event) => {
+  const handleFilterChange = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = event.target;
 
     setDraftFilters((prev) => ({
@@ -83,7 +85,7 @@ function App() {
 
       return matchesSearch && matchesPriority && matchesStatus;
     });
-  }, [allTickets, appliedFilters]);
+  }, [appliedFilters]);
 
   return (
     <div className="App">
