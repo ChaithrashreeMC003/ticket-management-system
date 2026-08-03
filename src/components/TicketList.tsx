@@ -1,7 +1,12 @@
 import TicketCard from './TicketCard';
 import './TicketList.css';
+import { Ticket } from '../types';
 
-function TicketList({ tickets }) {
+interface TicketListProps {
+  tickets: Ticket[];
+}
+
+function TicketList({ tickets }: TicketListProps) {
   return (
     <div className="ticket-list">
       {tickets.length === 0 && <p className="ticket-list__empty">No tickets match your filters.</p>}

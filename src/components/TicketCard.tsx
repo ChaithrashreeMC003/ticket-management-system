@@ -1,4 +1,15 @@
-function TicketCard({ ticketId, title, description, priority, status, assignedTo }) {
+import { Ticket } from '../types';
+
+interface TicketCardProps {
+  ticketId: Ticket['ticketId'];
+  title: Ticket['title'];
+  description: Ticket['description'];
+  priority: Ticket['priority'];
+  status: Ticket['status'];
+  assignedTo: Ticket['assignedTo'];
+}
+
+function TicketCard({ ticketId, title, description, priority, status, assignedTo }: TicketCardProps) {
   const prioritySlug = priority.toLowerCase().replace(/\s+/g, '-');
   const statusSlug = status.toLowerCase().replace(/\s+/g, '-');
 

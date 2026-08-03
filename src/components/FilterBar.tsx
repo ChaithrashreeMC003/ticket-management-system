@@ -1,6 +1,13 @@
 import './FilterBar.css';
+import { FilterState } from '../types';
 
-function FilterBar({ filters, onFilterChange, onApply }) {
+interface FilterBarProps {
+  filters: FilterState;
+  onFilterChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+  onApply: () => void;
+}
+
+function FilterBar({ filters, onFilterChange, onApply }: FilterBarProps) {
   return (
     <section className="filter-bar" aria-label="Ticket filters">
       <div className="filter-bar__field">
