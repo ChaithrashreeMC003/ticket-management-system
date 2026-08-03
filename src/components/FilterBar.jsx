@@ -1,6 +1,6 @@
 import './FilterBar.css';
 
-function FilterBar({ filters, onFilterChange, onApply }) {
+function FilterBar() {
   return (
     <section className="filter-bar" aria-label="Ticket filters">
       <div className="filter-bar__field">
@@ -13,8 +13,8 @@ function FilterBar({ filters, onFilterChange, onApply }) {
           name="search"
           className="filter-bar__input"
           placeholder="Search tickets"
-          value={filters.search}
-          onChange={onFilterChange}
+          value=""
+          readOnly
         />
       </div>
 
@@ -26,8 +26,8 @@ function FilterBar({ filters, onFilterChange, onApply }) {
           id="ticket-priority"
           name="priority"
           className="filter-bar__select"
-          value={filters.priority}
-          onChange={onFilterChange}
+          value=""
+          disabled
         >
           <option value="">All priorities</option>
           <option value="Critical">Critical</option>
@@ -45,8 +45,8 @@ function FilterBar({ filters, onFilterChange, onApply }) {
           id="ticket-status"
           name="status"
           className="filter-bar__select"
-          value={filters.status}
-          onChange={onFilterChange}
+          value=""
+          disabled
         >
           <option value="">All statuses</option>
           <option value="Open">Open</option>
@@ -57,7 +57,7 @@ function FilterBar({ filters, onFilterChange, onApply }) {
       </div>
 
       <div className="filter-bar__actions">
-        <button type="button" className="filter-bar__button" onClick={onApply}>
+        <button type="button" className="filter-bar__button">
           Apply Filter
         </button>
       </div>
