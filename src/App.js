@@ -34,63 +34,12 @@ function App() {
       assignedTo: 'Morgan Patel',
     },
   ];
-
-  const [draftFilters, setDraftFilters] = useState({
-    search: '',
-    priority: '',
-    status: '',
-  });
-  const [appliedFilters, setAppliedFilters] = useState({
-    search: '',
-    priority: '',
-    status: '',
-  });
-
-  const handleFilterChange = (event) => {
-    const { name, value } = event.target;
-
-    setDraftFilters((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    if (name === 'search') {
-      setAppliedFilters((prev) => ({
-        ...prev,
-        search: value,
-      }));
-    }
-  };
-
-  const applyFilters = () => {
-    setAppliedFilters(draftFilters);
-  };
-
-  const filteredTickets = useMemo(() => {
-    const searchQuery = appliedFilters.search.trim().toLowerCase();
-
-    return allTickets.filter((ticket) => {
-      const matchesSearch =
-        searchQuery === '' ||
-        ticket.ticketId.toLowerCase().includes(searchQuery) ||
-        ticket.title.toLowerCase().includes(searchQuery) ||
-        ticket.description.toLowerCase().includes(searchQuery) ||
-        ticket.assignedTo.toLowerCase().includes(searchQuery);
-
-      const matchesPriority =
-        appliedFilters.priority === '' || ticket.priority === appliedFilters.priority;
-      const matchesStatus = appliedFilters.status === '' || ticket.status === appliedFilters.status;
-
-      return matchesSearch && matchesPriority && matchesStatus;
-    });
-  }, [allTickets, appliedFilters]);
-
-  return (
+ return (
     <div className="App">
       <main>
         <h1>Ticket Management System</h1>
-        <FilterBar filters={draftFilters} onFilterChange={handleFilterChange} onApply={applyFilters} />
-        <TicketList tickets={filteredTickets} />
+        <FilterBar />
+        <TicketList tickets={allTickets} />
       </main>
     </div>
   );
